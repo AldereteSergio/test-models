@@ -1,7 +1,7 @@
 import React from 'react'
 import { 
-  Github, 
-  Linkedin, 
+  GitBranch, 
+  Link, 
   Mail, 
   Phone, 
   MapPin, 
@@ -260,10 +260,10 @@ const App: React.FC = () => {
 
           <div className="mt-16 pt-12 border-t border-white/10 flex gap-x-8">
             <a href="https://github.com/sergio-alderete" target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-white opacity-70 hover:opacity-100 transition-all">
-              <Github className="w-5 h-5" /> github.com/sergio-alderete
+              <GitBranch className="w-5 h-5" /> github.com/sergio-alderete
             </a>
             <a href="https://linkedin.com/in/sergio-alderete" target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-white opacity-70 hover:opacity-100 transition-all">
-              <Linkedin className="w-5 h-5" /> linkedin.com/in/sergio-alderete
+              <Link className="w-5 h-5" /> linkedin.com/in/sergio-alderete
             </a>
           </div>
         </div>
