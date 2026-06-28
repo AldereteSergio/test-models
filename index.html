@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sergio Alderete | Backend & AI Systems Engineer</title>
+    <meta name="description" content="Backend & AI Systems Engineer, Co-Founder @ Novafuria Lab. Especialista en sistemas agénticos, infraestructura de IA y arquitecturas robustas.">
+    <meta name="author" content="Sergio Alderete">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Sergio Alderete | Backend & AI Systems Engineer">
+    <meta property="og:description" content="Co-Founder @ Novafuria Lab. Infraestructura de IA, sistemas agénticos y arquitecturas de producción.">
+    <meta property="og:type" content="website">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Cursor Glow Effect -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-bracket">{</span>SA<span class="logo-bracket">}</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#contact" class="nav-link btn-contact">Contact</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-glow hero-glow-1"></div>
+        <div class="hero-glow hero-glow-2"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Available for opportunities
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line">Sergio</span>
+                <span class="title-line title-gradient">Alderete</span>
+            </h1>
+            <p class="hero-subtitle">
+                <span class="subtitle-role">Backend & AI Systems Engineer</span>
+                <span class="subtitle-sep">|</span>
+                <span class="subtitle-company">Co-Founder @ <a href="https://novafuria.com" target="_blank" rel="noopener">Novafuria Lab</a></span>
+            </p>
+            <p class="hero-description">
+                Building the infrastructure and agentic systems that bring language models into production with high efficiency, stability, and low costs.
+            </p>
+            <div class="hero-ctas">
+                <a href="#contact" class="btn btn-primary">
+                    <span>Get in Touch</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#experience" class="btn btn-secondary">
+                    <span>View Experience</span>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">3+</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">AI</span>
+                    <span class="stat-label">Systems Focus</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">B2</span>
+                    <span class="stat-label">English Certified</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <div class="scroll-indicator">
+                <div class="scroll-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">&lt;about&gt;</span>
+                <h2 class="section-title">Who I Am</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-card glass-card reveal">
+                    <div class="about-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <div class="about-text">
+                        <p>
+                            As a <strong>Co-Founder</strong> and <strong>Backend & AI Systems Engineer</strong>, I specialize in developing 
+                            the infrastructure and agentic systems that enable language models to operate in production with 
+                            high efficiency, stability, and low costs.
+                        </p>
+                        <p>
+                            Using statically-typed languages like <strong>Go</strong> and <strong>C# .NET</strong>, and applying 
+                            <strong>Clean Architecture</strong> and <strong>Domain-Driven Design</strong>, I build robust backends 
+                            and multi-phase orchestrators.
+                        </p>
+                        <p>
+                            My experience spans from protocol-level automation and fine-tuning open-source models 
+                            (<strong>Llama, Qwen</strong>), to creating tools that bridge the gap between AI's experimental 
+                            potential and the rigorous demands of industrial scale.
+                        </p>
+                    </div>
+                </div>
+                <div class="about-info reveal">
+                    <div class="info-card glass-card">
+                        <div class="info-header">
+                            <i class="fas fa-terminal"></i>
+                            <span>about.config</span>
+                        </div>
+                        <div class="info-body">
+                            <div class="code-line"><span class="code-key">location</span>: <span class="code-value">"Buenos Aires, Argentina"</span></div>
+                            <div class="code-line"><span class="code-key">role</span>: <span class="code-value">"Co-Founder & Backend Engineer"</span></div>
+                            <div class="code-line"><span class="code-key">company</span>: <span class="code-value">"Novafuria Lab SAS"</span></div>
+                            <div class="code-line"><span class="code-key">focus</span>: <span class="code-value">["AI Systems", "Backend", "Architecture"]</span></div>
+                            <div class="code-line"><span class="code-key">languages</span>: <span class="code-value">["Go", "C# .NET", "TypeScript"]</span></div>
+                            <div class="code-line"><span class="code-key">english</span>: <span class="code-value">"B2 Certified"</span></div>
+                            <div class="code-line"><span class="code-key">status</span>: <span class="code-value code-active">"Open to opportunities"</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">&lt;skills&gt;</span>
+                <h2 class="section-title">Technical Arsenal</h2>
+            </div>
+            <div class="skills-grid">
+                <!-- Languages -->
+                <div class="skill-card glass-card reveal">
+                    <div class="skill-card-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="skill-card-title">Languages</h3>
+                    <div class="skill-tags">
+                        <span class="tag tag-primary">Go <small>(Golang)</small></span>
+                        <span class="tag tag-primary">C# .NET <small>(8+)</small></span>
+                        <span class="tag tag-secondary">TypeScript</span>
+                        <span class="tag tag-secondary">SQL</span>
+                        <span class="tag tag-secondary">Bash</span>
+                        <span class="tag tag-secondary">Python</span>
+                    </div>
+                </div>
+
+                <!-- AI & Agentic -->
+                <div class="skill-card glass-card reveal">
+                    <div class="skill-card-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="skill-card-title">AI & Agentic Workflows</h3>
+                    <div class="skill-tags">
+                        <span class="tag tag-ai">Agent Orchestration</span>
+                        <span class="tag tag-ai">Synthetic Behavior Modeling</span>
+                        <span class="tag tag-ai">LLM/SLM Fine-Tuning</span>
+                        <span class="tag tag-model">Qwen</span>
+                        <span class="tag tag-model">Llama</span>
+                        <span class="tag tag-model">Gemma</span>
+                        <span class="tag tag-ai">Structured Inference</span>
+                        <span class="tag tag-ai">Prompt Engineering</span>
+                    </div>
+                </div>
+
+                <!-- Tools & Frameworks -->
+                <div class="skill-card glass-card reveal">
+                    <div class="skill-card-icon">
+                        <i class="fas fa-toolbox"></i>
+                    </div>
+                    <h3 class="skill-card-title">Tools & Frameworks</h3>
+                    <div class="skill-tags">
+                        <span class="tag tag-tool">Playwright</span>
+                        <span class="tag tag-tool">Electron</span>
+                        <span class="tag tag-tool">SQLite</span>
+                        <span class="tag tag-tool">React (Ink)</span>
+                        <span class="tag tag-tool">Docker</span>
+                        <span class="tag tag-tool">Git / GitHub</span>
+                        <span class="tag tag-tool">Linux / Ubuntu</span>
+                    </div>
+                </div>
+
+                <!-- Engineering -->
+                <div class="skill-card glass-card reveal">
+                    <div class="skill-card-icon">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <h3 class="skill-card-title">Engineering Methods</h3>
+                    <div class="skill-tags">
+                        <span class="tag tag-method">Clean Architecture</span>
+                        <span class="tag tag-method">Domain-Driven Design</span>
+                        <span class="tag tag-method">Immutable Value Objects</span>
+                        <span class="tag tag-method">Goroutines / Channels</span>
+                        <span class="tag tag-method">.NET Tasks</span>
+                        <span class="tag tag-method">Concurrency Patterns</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">&lt;experience&gt;</span>
+                <h2 class="section-title">Professional Journey</h2>
+            </div>
+            <div class="timeline">
+                <!-- Novafuria Lab -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-line"></div>
+                    </div>
+                    <div class="timeline-content glass-card">
+                        <div class="timeline-badge">
+                            <span class="badge-current">Current</span>
+                        </div>
+                        <div class="timeline-header">
+                            <h3 class="timeline-title">Co-Founder & Backend Engineer</h3>
+                            <div class="timeline-company">
+                                <i class="fas fa-building"></i>
+                                Novafuria Lab SAS
+                            </div>
+                            <div class="timeline-date">
+                                <i class="far fa-calendar"></i>
+                                January 2025 – Present
+                            </div>
+                        </div>
+                        <ul class="timeline-details">
+                            <li>
+                                <span class="detail-icon"><i class="fas fa-rocket"></i></span>
+                                Co-founded the AI systems development lab, designing the technological foundation of microservices and agent pipelines.
+                            </li>
+                            <li>
+                                <span class="detail-icon"><i class="fas fa-search"></i></span>
+                                Designed an internal search engine <small>(C# .NET)</small> applying Clean Architecture & DDD, with parallel concurrency for deduplicated queries and async enrichment.
+                            </li>
+                            <li>
+                                <span class="detail-icon"><i class="fas fa-terminal"></i></span>
+                                Created a CLI in TypeScript/React/Ink to orchestrate and automate multi-agent queries programmatically.
+                            </li>
+                            <li>
+                                <span class="detail-icon"><i class="fas fa-robot"></i></span>
+                                Implemented advanced prompting frameworks for coding agents in workflows.
+                            </li>
+                            <li>
+                                <span class="detail-icon"><i class="fas fa-language"></i></span>
+                                Developed a multilingual translator in Python with 5-phase semantic validation. Later migrated to Go for optimized stability and speed.
+                            </li>
+                            <li>
+                                <span class="detail-icon"><i class="fas fa-brain"></i></span>
+                                Trained small language models (SLMs: Qwen, Llama, Gemma) adapted to specific text tasks.
+                            </li>
+                        </ul>
+                        <div class="timeline-tech">
+                            <span class="tech-tag">C# .NET</span>
+                            <span class="tech-tag">Go</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">React Ink</span>
+                            <span class="tech-tag">LLM Fine-Tuning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Freelance -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker">
+                        <div class="timeline-dot"></div>
+                    </div>
+                    <div class="timeline-content glass-card">
+                        <div class="timeline-header">
+                            <h3 class="timeline-title">Software Engineer (Freelance / Contractor)</h3>
+                            <div class="timeline-company">
+                                <i class="fas fa-laptop-code"></i>
+                                Independent Development
+                            </div>
+                            <div class="timeline-date">
+                                <i class="far fa-calendar"></i>
+                                January 2023 – December 2024
+                            </div>
+                        </div>
+                        <ul class="timeline-details">
+                            <li>
+                                <span class="detail-icon"><i class="fas fa-briefcase"></i></span>
+                                Designed, developed, and delivered custom B2B solutions and automation tools.
+                            </li>
+                            <li>
+                                <span class="detail-icon"><i class="fas fa-cash-register"></i></span>
+                                <strong>Billing & Cash Manager:</strong> Stock control system for a supermarket <small>(TypeScript, Electron, SQLite)</small>.
+                            </li>
+                            <li>
+                                <span class="detail-icon"><i class="fas fa-shield-alt"></i></span>
+                                <strong>Password & Identity Manager:</strong> Black-box security tool for enterprise environments <small>(TypeScript, Electron)</small>.
+                            </li>
+                            <li>
+                                <span class="detail-icon"><i class="fas fa-mobile-alt"></i></span>
+                                <strong>Mobile App Backend:</strong> Developed backend for a time-tracking app for a security company, managing personnel work hours logging.
+                            </li>
+                        </ul>
+                        <div class="timeline-tech">
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Electron</span>
+                            <span class="tech-tag">SQLite</span>
+                            <span class="tech-tag">Desktop Apps</span>
+                            <span class="tech-tag">B2B Solutions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="education" id="education">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">&lt;education&gt;</span>
+                <h2 class="section-title">Education & Training</h2>
+            </div>
+            <div class="education-grid">
+                <div class="edu-card glass-card reveal">
+                    <div class="edu-year">2022</div>
+                    <div class="edu-content">
+                        <h3 class="edu-title">UX/UI Design Career</h3>
+                        <p class="edu-institution"><i class="fas fa-school"></i> Coderhouse</p>
+                        <span class="edu-status completed">Completed</span>
+                    </div>
+                </div>
+                <div class="edu-card glass-card reveal">
+                    <div class="edu-year">2022</div>
+                    <div class="edu-content">
+                        <h3 class="edu-title">High Performance Teams Training</h3>
+                        <p class="edu-institution"><i class="fas fa-school"></i> Platzi</p>
+                        <p class="edu-desc">Soft Skills, Communication, Leadership</p>
+                    </div>
+                </div>
+                <div class="edu-card glass-card reveal">
+                    <div class="edu-year">2014</div>
+                    <div class="edu-content">
+                        <h3 class="edu-title">Official English Certification</h3>
+                        <p class="edu-institution"><i class="fas fa-school"></i> Instituto Superior Británico</p>
+                        <span class="edu-status completed">B1 & B2 Certified</span>
+                    </div>
+                </div>
+                <div class="edu-card glass-card reveal">
+                    <div class="edu-year">2013</div>
+                    <div class="edu-content">
+                        <h3 class="edu-title">High School Diploma</h3>
+                        <p class="edu-institution"><i class="fas fa-school"></i> E.E.M. N.º 1 Lisandro de la Torre</p>
+                        <p class="edu-desc">Economics & Administration orientation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-wrapper glass-card reveal">
+                <div class="section-header">
+                    <span class="section-tag">&lt;contact&gt;</span>
+                    <h2 class="section-title">Let's Build Something</h2>
+                    <p class="contact-subtitle">
+                        Whether you're looking for a backend engineer, an AI systems architect, 
+                        or a technical co-founder — I'd love to hear from you.
+                    </p>
+                </div>
+                <div class="contact-links">
+                    <a href="mailto:alderete.sergio.j@gmail.com" class="contact-card" target="_blank" rel="noopener">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-info">
+                            <span class="contact-label">Email</span>
+                            <span class="contact-value">alderete.sergio.j@gmail.com</span>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square contact-arrow"></i>
+                    </a>
+                    <a href="https://github.com/sergio-alderete" class="contact-card" target="_blank" rel="noopener">
+                        <div class="contact-icon">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <div class="contact-info">
+                            <span class="contact-label">GitHub</span>
+                            <span class="contact-value">github.com/sergio-alderete</span>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square contact-arrow"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/sergio-alderete" class="contact-card" target="_blank" rel="noopener">
+                        <div class="contact-icon">
+                            <i class="fab fa-linkedin-in"></i>
+                        </div>
+                        <div class="contact-info">
+                            <span class="contact-label">LinkedIn</span>
+                            <span class="contact-value">linkedin.com/in/sergio-alderete</span>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square contact-arrow"></i>
+                    </a>
+                    <a href="tel:+5491122509178" class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-info">
+                            <span class="contact-label">Phone</span>
+                            <span class="contact-value">+54 9 11 2250-9178</span>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square contact-arrow"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-bracket">{</span>SA<span class="logo-bracket">}</span>
+                    <span class="footer-name">Sergio Alderete</span>
+                </div>
+                <p class="footer-text">
+                    Designed & built with <i class="fas fa-heart" style="color: #f43f5e;"></i> — Buenos Aires, Argentina
+                </p>
+                <p class="footer-copyright">&copy; 2025 Sergio Alderete. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
