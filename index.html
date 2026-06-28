@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sergio Alderete | Backend & AI Systems Engineer</title>
+  <meta name="description" content="Sergio Alderete - Backend & AI Systems Engineer | Co-Founder @ Novafuria Lab. Especialista en Go, C# .NET, agentes de IA, fine-tuning de LLMs/SLMs y arquitectura limpia." />
+  <meta name="keywords" content="Sergio Alderete, Backend Engineer, AI Systems Engineer, Go, C#, .NET, LLM, Agentes de IA, Novafuria Lab" />
+  <meta name="author" content="Sergio Alderete" />
+  <meta property="og:title" content="Sergio Alderete | Backend & AI Systems Engineer" />
+  <meta property="og:description" content="Especialista en infraestructura y sistemas agenticos de IA para producción industrial." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sergio-alderete.github.io" />
+  <link rel="canonical" href="https://sergio-alderete.github.io" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+            },
+            accent: {
+              400: '#22d3ee',
+              500: '#06b6d4',
+            }
+          },
+          animation: {
+            'gradient-x': 'gradient-x 15s ease infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            'gradient-x': {
+              '0%, 100%': { 'background-position': '0% 50%' },
+              '50%': { 'background-position': '100% 50%' },
+            },
+            'float': {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-20px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-200 antialiased selection:bg-brand-500/30 selection:text-brand-100">
+  <!-- Canvas Background -->
+  <canvas id="particle-canvas" class="fixed inset-0 -z-10 opacity-40 pointer-events-none"></canvas>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="#inicio" class="flex items-center gap-2 group">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-white font-bold font-mono text-sm shadow-lg shadow-brand-500/20 group-hover:shadow-brand-500/40 transition">
+            SA
+          </div>
+          <span class="font-semibold text-slate-100 tracking-tight">Sergio Alderete</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-1">
+          <a href="#perfil" class="nav-link px-4 py-2 text-sm font-medium text-slate-400 hover:text-white transition">Perfil</a>
+          <a href="#stack" class="nav-link px-4 py-2 text-sm font-medium text-slate-400 hover:text-white transition">Stack</a>
+          <a href="#experiencia" class="nav-link px-4 py-2 text-sm font-medium text-slate-400 hover:text-white transition">Experiencia</a>
+          <a href="#proyectos" class="nav-link px-4 py-2 text-sm font-medium text-slate-400 hover:text-white transition">Proyectos</a>
+          <a href="#educacion" class="nav-link px-4 py-2 text-sm font-medium text-slate-400 hover:text-white transition">Educación</a>
+          <a href="#contacto" class="ml-2 px-4 py-2 text-sm font-medium bg-white/10 hover:bg-white/15 text-white rounded-full border border-white/10 transition">Contactar</a>
+        </div>
+
+        <button id="menu-toggle" class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition" aria-label="Abrir menú">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden bg-slate-900/95 backdrop-blur-xl border-b border-white/5">
+      <div class="px-4 py-4 space-y-1">
+        <a href="#perfil" class="block px-4 py-3 rounded-lg text-slate-300 hover:bg-white/5 hover:text-white transition">Perfil</a>
+        <a href="#stack" class="block px-4 py-3 rounded-lg text-slate-300 hover:bg-white/5 hover:text-white transition">Stack</a>
+        <a href="#experiencia" class="block px-4 py-3 rounded-lg text-slate-300 hover:bg-white/5 hover:text-white transition">Experiencia</a>
+        <a href="#proyectos" class="block px-4 py-3 rounded-lg text-slate-300 hover:bg-white/5 hover:text-white transition">Proyectos</a>
+        <a href="#educacion" class="block px-4 py-3 rounded-lg text-slate-300 hover:bg-white/5 hover:text-white transition">Educación</a>
+        <a href="#contacto" class="block px-4 py-3 rounded-lg bg-brand-600/20 text-brand-300 hover:bg-brand-600/30 transition">Contactar</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <div class="absolute top-20 right-0 w-[600px] h-[600px] bg-brand-600/20 rounded-full blur-[120px] -z-10"></div>
+    <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-accent-500/10 rounded-full blur-[120px] -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div class="reveal">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-brand-300 text-xs font-medium mb-6">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+            </span>
+            Disponible para nuevas oportunidades
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-white mb-6 leading-[1.1]">
+            Sergio José <br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-accent-400 to-brand-300 animate-gradient-x bg-[length:200%_auto]">Andrés Alderete</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-slate-400 mb-4 font-light leading-relaxed max-w-2xl">
+            <span class="text-white font-medium">Backend & AI Systems Engineer</span> | Co-Founder @ Novafuria Lab
+          </p>
+
+          <p class="text-base sm:text-lg text-slate-500 mb-8 leading-relaxed max-w-2xl">
+            Diseño infraestructura y sistemas agenticos que llevan modelos de lenguaje a producción con alta eficiencia, estabilidad y bajos costos. Especialista en <span class="text-slate-300">Go</span>, <span class="text-slate-300">C# .NET</span>, <span class="text-slate-300">Clean Architecture</span> y <span class="text-slate-300">fine-tuning de LLMs/SLMs</span>.
+          </p>
+
+          <div class="flex flex-wrap gap-4 mb-10">
+            <a href="mailto:alderete.sergio.j@gmail.com" class="group inline-flex items-center gap-2 px-6 py-3 bg-brand-600 hover:bg-brand-500 text-white font-medium rounded-full transition shadow-lg shadow-brand-600/25 hover:shadow-brand-500/40">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              Contactar
+            </a>
+            <a href="./CV_Sergio_Alderete_Compacto.pdf" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 text-white font-medium rounded-full border border-white/10 transition">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              Ver CV PDF
+            </a>
+            <a href="https://github.com/sergio-alderete" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition" aria-label="GitHub">
+              <i data-lucide="github" class="w-5 h-5"></i>
+            </a>
+            <a href="https://linkedin.com/in/sergio-alderete" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition" aria-label="LinkedIn">
+              <i data-lucide="linkedin" class="w-5 h-5"></i>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-6 text-sm text-slate-500">
+            <div class="flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-brand-400"></i>
+              Buenos Aires, Argentina
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4 text-brand-400"></i>
+              +54 9 11 2250-9178
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="languages" class="w-4 h-4 text-brand-400"></i>
+              Español nativo · Inglés B2
+            </div>
+          </div>
+        </div>
+
+        <div class="relative hidden lg:block reveal delay-200">
+          <div class="relative z-10 animate-float">
+            <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-brand-900/50 bg-slate-900/50 backdrop-blur-sm">
+              <div class="p-6">
+                <div class="flex items-center gap-2 mb-4">
+                  <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                  <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
+                  <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
+                  <div class="ml-auto text-xs text-slate-500 font-mono">novafuria-lab/core.go</div>
+                </div>
+                <pre class="font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto"><code><span class="text-slate-500">// Sistemas agenticos en producción</span>
+<span class="text-purple-400">func</span> <span class="text-accent-400">DeployAIAgent</span>(cfg Config) <span class="text-purple-400">error</span> {
+    <span class="text-slate-400">// 1. Orquestación multiphase</span>
+    pipeline := orchestrator.<span class="text-accent-400">New</span>(cfg.Stages)
+
+    <span class="text-slate-400">// 2. Inferencia estructurada</span>
+    pipeline.<span class="text-accent-400">Use</span>(inference.SLM{
+        Model: cfg.FineTunedModel,
+    })
+
+    <span class="text-slate-400">// 3. Concurrencia y tolerancia a fallos</span>
+    <span class="text-purple-400">return</span> pipeline.<span class="text-accent-400">Run</span>(ctx)
+}</code></pre>
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-tr from-brand-600/10 via-transparent to-accent-500/10 pointer-events-none"></div>
+            </div>
+            <!-- Floating badges -->
+            <div class="absolute -top-6 -right-6 px-4 py-2 rounded-xl bg-slate-900/90 border border-white/10 shadow-xl flex items-center gap-2 animate-float" style="animation-delay: 1s;">
+              <i data-lucide="cpu" class="w-4 h-4 text-accent-400"></i>
+              <span class="text-xs font-medium text-slate-200">Fine-tuning de SLMs</span>
+            </div>
+            <div class="absolute -bottom-4 -left-4 px-4 py-2 rounded-xl bg-slate-900/90 border border-white/10 shadow-xl flex items-center gap-2 animate-float" style="animation-delay: 2s;">
+              <i data-lucide="zap" class="w-4 h-4 text-brand-400"></i>
+              <span class="text-xs font-medium text-slate-200">Clean Architecture</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profile Section -->
+  <section id="perfil" class="py-24 sm:py-32 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-4 reveal">
+          <h2 class="text-sm font-semibold text-brand-400 uppercase tracking-wider mb-2">Sobre mí</h2>
+          <h3 class="text-3xl sm:text-4xl font-bold text-white mb-4">Perfil Profesional</h3>
+          <p class="text-slate-400">Mi enfoque combina rigor de ingeniería con velocidad de ejecución.</p>
+        </div>
+        <div class="lg:col-span-8 reveal delay-100">
+          <p class="text-lg sm:text-xl text-slate-300 leading-relaxed mb-8">
+            Como <span class="text-white font-medium">Co-Founder y Backend & AI Systems Engineer</span>, me especializo en desarrollar la infraestructura y sistemas agenticos que permiten a los modelos de lenguaje operar en producción con alta eficiencia, estabilidad y bajos costos.
+          </p>
+          <p class="text-slate-400 leading-relaxed mb-10">
+            Utilizando lenguajes de tipado estático como Go y C# .NET, y aplicando Clean Architecture y Domain-Driven Design, construyo backends robustos y orquestadores multifase. Mi experiencia abarca desde la automatización a nivel de protocolo y el fine-tuning de modelos open-source (Llama, Qwen), hasta la creación de herramientas que cierran la brecha entre el potencial experimental de la IA y las rigurosas demandas de escala industrial.
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-brand-500/30 transition group">
+              <div class="text-3xl font-bold text-white mb-1 group-hover:text-brand-400 transition">+2</div>
+              <div class="text-sm text-slate-500">Años liderando IA</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-accent-500/30 transition group">
+              <div class="text-3xl font-bold text-white mb-1 group-hover:text-accent-400 transition">+5</div>
+              <div class="text-sm text-slate-500">Stack tecnológico</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-brand-500/30 transition group">
+              <div class="text-3xl font-bold text-white mb-1 group-hover:text-brand-400 transition">B2B</div>
+              <div class="text-sm text-slate-500">Soluciones empresariales</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-accent-500/30 transition group">
+              <div class="text-3xl font-bold text-white mb-1 group-hover:text-accent-400 transition">SLM</div>
+              <div class="text-sm text-slate-500">Modelos fine-tuneados</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack Section -->
+  <section id="stack" class="py-24 sm:py-32 bg-slate-900/30 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <h2 class="text-sm font-semibold text-brand-400 uppercase tracking-wider mb-2">Competencias</h2>
+        <h3 class="text-3xl sm:text-4xl font-bold text-white mb-4">Stack Técnico</h3>
+        <p class="text-slate-400">Tecnologías y metodologías que uso para construir sistemas confiables, escalables y orientados a IA.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Languages -->
+        <div class="reveal p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.05] hover:border-brand-500/30 transition group">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <i data-lucide="code-2" class="w-6 h-6 text-brand-400"></i>
+          </div>
+          <h4 class="text-lg font-semibold text-white mb-3">Lenguajes</h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Go (Golang)</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">C# .NET 8+</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">TypeScript</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">SQL</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Bash</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Python</span>
+          </div>
+        </div>
+
+        <!-- AI -->
+        <div class="reveal delay-100 p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.05] hover:border-accent-500/30 transition group">
+          <div class="w-12 h-12 rounded-xl bg-accent-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <i data-lucide="brain-circuit" class="w-6 h-6 text-accent-400"></i>
+          </div>
+          <h4 class="text-lg font-semibold text-white mb-3">AI & Agentic Workflows</h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Orquestación de agentes</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Fine-tuning LLMs/SLMs</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Qwen · Llama · Gemma</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Inferencia estructurada</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Prompt Engineering</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Modelado sintético</span>
+          </div>
+        </div>
+
+        <!-- Tools -->
+        <div class="reveal delay-200 p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.05] hover:border-brand-500/30 transition group">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <i data-lucide="wrench" class="w-6 h-6 text-brand-400"></i>
+          </div>
+          <h4 class="text-lg font-semibold text-white mb-3">Herramientas & Frameworks</h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Docker</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Git / GitHub</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">SQLite</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Playwright</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Electron</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">React / Ink</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Linux / Ubuntu</span>
+          </div>
+        </div>
+
+        <!-- Methodologies -->
+        <div class="reveal p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.05] hover:border-accent-500/30 transition group md:col-span-2 lg:col-span-2">
+          <div class="w-12 h-12 rounded-xl bg-accent-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <i data-lucide="layout-template" class="w-6 h-6 text-accent-400"></i>
+          </div>
+          <h4 class="text-lg font-semibold text-white mb-3">Metodologías de Ingeniería</h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Clean Architecture</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Domain-Driven Design (DDD)</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Immutable Value Objects</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Goroutines / Channels</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Tasks en .NET</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Concurrencia paralela</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-sm border border-white/5">Tolerancia a fallos</span>
+          </div>
+        </div>
+
+        <!-- Languages spoken -->
+        <div class="reveal delay-100 p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.05] hover:border-brand-500/30 transition group">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <i data-lucide="globe" class="w-6 h-6 text-brand-400"></i>
+          </div>
+          <h4 class="text-lg font-semibold text-white mb-3">Idiomas</h4>
+          <ul class="space-y-3 text-slate-300">
+            <li class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+              Español nativo
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+              Inglés B2 certificado
+            </li>
+            <li class="flex items-center gap-2 text-slate-500 text-sm">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              Traducción técnica y análisis semántico avanzado
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experiencia" class="py-24 sm:py-32 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <h2 class="text-sm font-semibold text-brand-400 uppercase tracking-wider mb-2">Trayectoria</h2>
+        <h3 class="text-3xl sm:text-4xl font-bold text-white mb-4">Experiencia Profesional</h3>
+      </div>
+
+      <div class="max-w-4xl mx-auto space-y-8">
+        <!-- Novafuria -->
+        <div class="reveal relative pl-8 sm:pl-10 border-l-2 border-brand-500/30">
+          <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-brand-500 border-4 border-slate-950"></div>
+          <div class="p-6 sm:p-8 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-brand-500/30 transition">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h4 class="text-xl font-bold text-white">Co-Founder & Backend Engineer</h4>
+                <p class="text-brand-400 font-medium">Novafuria Lab SAS</p>
+              </div>
+              <span class="text-sm text-slate-500 font-mono whitespace-nowrap">Ene 2025 — Presente</span>
+            </div>
+            <p class="text-slate-400 mb-6">Cofundé el laboratorio de desarrollo de sistemas de IA, donde diseño las bases tecnológicas de nuestros microservicios y pipelines de agentes.</p>
+            <ul class="space-y-3">
+              <li class="flex gap-3 text-slate-300">
+                <i data-lucide="search" class="w-5 h-5 text-brand-400 flex-shrink-0 mt-0.5"></i>
+                <span>Diseño de motor de búsqueda interno en <span class="text-white font-medium">C# .NET</span> con Clean Architecture, DDD y concurrencia paralela para consultas deduplicadas y enriquecimiento asíncrono.</span>
+              </li>
+              <li class="flex gap-3 text-slate-300">
+                <i data-lucide="terminal" class="w-5 h-5 text-brand-400 flex-shrink-0 mt-0.5"></i>
+                <span>CLI en <span class="text-white font-medium">TypeScript / React / Ink</span> para orquestar y automatizar consultas multiagente de forma programática.</span>
+              </li>
+              <li class="flex gap-3 text-slate-300">
+                <i data-lucide="languages" class="w-5 h-5 text-brand-400 flex-shrink-0 mt-0.5"></i>
+                <span>Traductor multilingüe en Python con 5 fases de validación semántica y alta tolerancia a fallos, migrado a <span class="text-white font-medium">Go</span> para optimizar estabilidad y velocidad.</span>
+              </li>
+              <li class="flex gap-3 text-slate-300">
+                <i data-lucide="brain" class="w-5 h-5 text-brand-400 flex-shrink-0 mt-0.5"></i>
+                <span>Fine-tuning de <span class="text-white font-medium">SLMs open-source</span> (Qwen, Llama, Gemma) adaptados a tareas específicas de texto.</span>
+              </li>
+              <li class="flex gap-3 text-slate-300">
+                <i data-lucide="bot" class="w-5 h-5 text-brand-400 flex-shrink-0 mt-0.5"></i>
+                <span>Frameworks de prompting avanzado para agentes codificadores en flujos de trabajo.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Freelance -->
+        <div class="reveal delay-100 relative pl-8 sm:pl-10 border-l-2 border-accent-500/30">
+          <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-accent-500 border-4 border-slate-950"></div>
+          <div class="p-6 sm:p-8 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-accent-500/30 transition">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h4 class="text-xl font-bold text-white">Software Engineer (Freelance / Contractor)</h4>
+                <p class="text-accent-400 font-medium">Desarrollo Independiente</p>
+              </div>
+              <span class="text-sm text-slate-500 font-mono whitespace-nowrap">Ene 2023 — Dic 2024</span>
+            </div>
+            <p class="text-slate-400 mb-6">Diseñé, desarrollé y entregué soluciones B2B personalizadas y herramientas de automatización.</p>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                <div class="flex items-center gap-2 mb-2">
+                  <i data-lucide="shopping-cart" class="w-4 h-4 text-accent-400"></i>
+                  <span class="text-white font-medium text-sm">Gestor de Facturación y Caja</span>
+                </div>
+                <p class="text-xs text-slate-500">Control de stock para supermercados con TypeScript, Electron y SQLite.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                <div class="flex items-center gap-2 mb-2">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-accent-400"></i>
+                  <span class="text-white font-medium text-sm">Gestor de Contraseñas</span>
+                </div>
+                <p class="text-xs text-slate-500">Caja negra de seguridad para entornos empresariales con TypeScript y Electron.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5 sm:col-span-2">
+                <div class="flex items-center gap-2 mb-2">
+                  <i data-lucide="clock" class="w-4 h-4 text-accent-400"></i>
+                  <span class="text-white font-medium text-sm">Backend de control horario</span>
+                </div>
+                <p class="text-xs text-slate-500">Aplicación móvil para empresa de seguridad: registro de carga horaria del personal.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="proyectos" class="py-24 sm:py-32 bg-slate-900/30 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <h2 class="text-sm font-semibold text-brand-400 uppercase tracking-wider mb-2">Trabajo destacado</h2>
+        <h3 class="text-3xl sm:text-4xl font-bold text-white mb-4">Proyectos de impacto</h3>
+        <p class="text-slate-400">Una selección de sistemas que combinan robustez de backend, automatización inteligente y eficiencia operativa.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Project 1 -->
+        <article class="reveal group relative p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-brand-500/30 hover:bg-white/[0.05] transition flex flex-col h-full">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center">
+              <i data-lucide="search" class="w-5 h-5 text-brand-400"></i>
+            </div>
+            <span class="text-xs font-mono text-slate-500">C# .NET</span>
+          </div>
+          <h4 class="text-lg font-bold text-white mb-2">Motor de Búsqueda Interno</h4>
+          <p class="text-slate-400 text-sm leading-relaxed flex-grow">Arquitectura limpia con DDD, consultas deduplicadas y enriquecimiento asíncrono mediante concurrencia paralela.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400 border border-white/5">Clean Architecture</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400 border border-white/5">DDD</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="reveal delay-100 group relative p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-accent-500/30 hover:bg-white/[0.05] transition flex flex-col h-full">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-10 h-10 rounded-lg bg-accent-500/10 flex items-center justify-center">
+              <i data-lucide="terminal-square" class="w-5 h-5 text-accent-400"></i>
+            </div>
+            <span class="text-xs font-mono text-slate-500">TypeScript / Ink</span>
+          </div>
+          <h4 class="text-lg font-bold text-white mb-2">CLI Multiagente</h4>
+          <p class="text-slate-400 text-sm leading-relaxed flex-grow">Interfaz de terminal interactiva para orquestar y automatizar consultas multiagente de forma programática.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400 border border-white/5">React</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400 border border-white/5">Agentic Workflows</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="reveal delay-200 group relative p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-brand-500/30 hover:bg-white/[0.05] transition flex flex-col h-full">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center">
+              <i data-lucide="languages" class="w-5 h-5 text-brand-400"></i>
+            </div>
+            <span class="text-xs font-mono text-slate-500">Python → Go</span>
+          </div>
+          <h4 class="text-lg font-bold text-white mb-2">Traductor Multilingüe</h4>
+          <p class="text-slate-400 text-sm leading-relaxed flex-grow">Pipeline con 5 fases de validación semántica y alta tolerancia a fallos, migrado a Go para maximizar estabilidad y velocidad.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400 border border-white/5">NLP</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400 border border-white/5">Tolerancia a fallos</span>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="reveal group relative p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-accent-500/30 hover:bg-white/[0.05] transition flex flex-col h-full">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-10 h-10 rounded-lg bg-accent-500/10 flex items-center justify-center">
+              <i data-lucide="brain" class="w-5 h-5 text-accent-400"></i>
+            </div>
+            <span class="text-xs font-mono text-slate-500">SLMs</span>
+          </div>
+          <h4 class="text-lg font-bold text-white mb-2">Fine-Tuning de SLMs</h4>
+          <p class="text-slate-400 text-sm leading-relaxed flex-grow">Entrenamiento de modelos open-source (Llama, Qwen, Gemma) adaptados a tareas específicas de texto en producción.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400 border border-white/5">Llama</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400 border border-white/5">Qwen</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400 border border-white/5">Gemma</span>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="reveal delay-100 group relative p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-brand-500/30 hover:bg-white/[0.05] transition flex flex-col h-full">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center">
+              <i data-lucide="store" class="w-5 h-5 text-brand-400"></i>
+            </div>
+            <span class="text-xs font-mono text-slate-500">Electron</span>
+          </div>
+          <h4 class="text-lg font-bold text-white mb-2">Gestor de Facturación</h4>
+          <p class="text-slate-400 text-sm leading-relaxed flex-grow">Sistema de escritorio para control de stock, facturación y caja en supermercados con TypeScript, Electron y SQLite.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400 border border-white/5">Desktop</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400 border border-white/5">SQLite</span>
+          </div>
+        </article>
+
+        <!-- Project 6 -->
+        <article class="reveal delay-200 group relative p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-accent-500/30 hover:bg-white/[0.05] transition flex flex-col h-full">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-10 h-10 rounded-lg bg-accent-500/10 flex items-center justify-center">
+              <i data-lucide="lock" class="w-5 h-5 text-accent-400"></i>
+            </div>
+            <span class="text-xs font-mono text-slate-500">Seguridad</span>
+          </div>
+          <h4 class="text-lg font-bold text-white mb-2">Gestor de Contraseñas</h4>
+          <p class="text-slate-400 text-sm leading-relaxed flex-grow">Herramienta de seguridad en formato caja negra para entornos empresariales. Aplicación de escritorio robusta y privada.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400 border border-white/5">Caja negra</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-slate-400 border border-white/5">Empresarial</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="educacion" class="py-24 sm:py-32 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <h2 class="text-sm font-semibold text-brand-400 uppercase tracking-wider mb-2">Formación</h2>
+        <h3 class="text-3xl sm:text-4xl font-bold text-white mb-4">Educación y certificaciones</h3>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <div class="reveal p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-brand-500/30 transition">
+          <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-4">
+            <i data-lucide="palette" class="w-5 h-5 text-brand-400"></i>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">2022</span>
+          <h4 class="text-white font-semibold mt-1 mb-2">Carrera de Diseño UX/UI</h4>
+          <p class="text-sm text-slate-400">Coderhouse</p>
+        </div>
+
+        <div class="reveal delay-100 p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-accent-500/30 transition">
+          <div class="w-10 h-10 rounded-lg bg-accent-500/10 flex items-center justify-center mb-4">
+            <i data-lucide="users" class="w-5 h-5 text-accent-400"></i>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">2022</span>
+          <h4 class="text-white font-semibold mt-1 mb-2">Equipos de Alto Rendimiento</h4>
+          <p class="text-sm text-slate-400">Platzi · Habilidades Blandas, Comunicación y Liderazgo</p>
+        </div>
+
+        <div class="reveal delay-200 p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-brand-500/30 transition">
+          <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center mb-4">
+            <i data-lucide="award" class="w-5 h-5 text-brand-400"></i>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">2014</span>
+          <h4 class="text-white font-semibold mt-1 mb-2">Certificación de Inglés B1/B2</h4>
+          <p class="text-sm text-slate-400">Instituto Superior Británico</p>
+        </div>
+
+        <div class="reveal delay-300 p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-accent-500/30 transition">
+          <div class="w-10 h-10 rounded-lg bg-accent-500/10 flex items-center justify-center mb-4">
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-accent-400"></i>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">2013</span>
+          <h4 class="text-white font-semibold mt-1 mb-2">Título Secundario</h4>
+          <p class="text-sm text-slate-400">E.E.M. N.° 1 Lisandro de la Torre · Economía y Administración</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contacto" class="py-24 sm:py-32 bg-slate-900/30 relative overflow-hidden">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-600/10 rounded-full blur-[120px] -z-10"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <h2 class="text-sm font-semibold text-brand-400 uppercase tracking-wider mb-2">Contacto</h2>
+          <h3 class="text-3xl sm:text-4xl font-bold text-white mb-4">¿Hablamos?</h3>
+          <p class="text-slate-400 mb-8 leading-relaxed">
+            Estoy abierto a oportunidades donde pueda aportar en arquitectura backend, sistemas de IA y automatización. Si tu empresa busca alguien que combine visión técnica y ejecución concreta, escribime.
+          </p>
+
+          <div class="space-y-4">
+            <a href="mailto:alderete.sergio.j@gmail.com" class="flex items-center gap-4 p-4 rounded-xl bg-white/[0.03] border border-white/5 hover:border-brand-500/30 hover:bg-white/[0.05] transition group">
+              <div class="w-11 h-11 rounded-full bg-brand-500/10 flex items-center justify-center group-hover:scale-110 transition">
+                <i data-lucide="mail" class="w-5 h-5 text-brand-400"></i>
+              </div>
+              <div>
+                <div class="text-sm text-slate-500">Email</div>
+                <div class="text-white font-medium">alderete.sergio.j@gmail.com</div>
+              </div>
+            </a>
+
+            <a href="tel:+5491122509178" class="flex items-center gap-4 p-4 rounded-xl bg-white/[0.03] border border-white/5 hover:border-accent-500/30 hover:bg-white/[0.05] transition group">
+              <div class="w-11 h-11 rounded-full bg-accent-500/10 flex items-center justify-center group-hover:scale-110 transition">
+                <i data-lucide="phone" class="w-5 h-5 text-accent-400"></i>
+              </div>
+              <div>
+                <div class="text-sm text-slate-500">Teléfono</div>
+                <div class="text-white font-medium">+54 9 11 2250-9178</div>
+              </div>
+            </a>
+
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-white/[0.03] border border-white/5">
+              <div class="w-11 h-11 rounded-full bg-brand-500/10 flex items-center justify-center">
+                <i data-lucide="map-pin" class="w-5 h-5 text-brand-400"></i>
+              </div>
+              <div>
+                <div class="text-sm text-slate-500">Ubicación</div>
+                <div class="text-white font-medium">Buenos Aires, Argentina</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal delay-100">
+          <form id="contact-form" class="p-6 sm:p-8 rounded-2xl bg-white/[0.03] border border-white/5">
+            <div class="mb-4">
+              <label for="name" class="block text-sm font-medium text-slate-300 mb-2">Nombre</label>
+              <input type="text" id="name" class="w-full px-4 py-3 rounded-xl bg-slate-950/50 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500/50 transition" placeholder="Tu nombre" />
+            </div>
+            <div class="mb-4">
+              <label for="email" class="block text-sm font-medium text-slate-300 mb-2">Email</label>
+              <input type="email" id="email" class="w-full px-4 py-3 rounded-xl bg-slate-950/50 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500/50 transition" placeholder="tu@empresa.com" />
+            </div>
+            <div class="mb-6">
+              <label for="message" class="block text-sm font-medium text-slate-300 mb-2">Mensaje</label>
+              <textarea id="message" rows="4" class="w-full px-4 py-3 rounded-xl bg-slate-950/50 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500/50 transition resize-none" placeholder="Contame sobre la oportunidad..."></textarea>
+            </div>
+            <button type="submit" class="w-full px-6 py-3 bg-brand-600 hover:bg-brand-500 text-white font-medium rounded-xl transition shadow-lg shadow-brand-600/20 flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Enviar mensaje
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 border-t border-white/5 bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-white font-bold font-mono text-sm">
+            SA
+          </div>
+          <span class="text-slate-300 font-medium">Sergio Alderete</span>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <a href="https://github.com/sergio-alderete" target="_blank" rel="noopener" class="text-slate-400 hover:text-white transition" aria-label="GitHub">
+            <i data-lucide="github" class="w-5 h-5"></i>
+          </a>
+          <a href="https://linkedin.com/in/sergio-alderete" target="_blank" rel="noopener" class="text-slate-400 hover:text-white transition" aria-label="LinkedIn">
+            <i data-lucide="linkedin" class="w-5 h-5"></i>
+          </a>
+          <a href="mailto:alderete.sergio.j@gmail.com" class="text-slate-400 hover:text-white transition" aria-label="Email">
+            <i data-lucide="mail" class="w-5 h-5"></i>
+          </a>
+        </div>
+
+        <p class="text-sm text-slate-500">
+          © <span id="year"></span> Sergio Alderete. Landing page de presentación.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
