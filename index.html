@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sergio Alderete — Backend & AI Systems Engineer. Construyo backends robustos y sistemas agénticos para producción con Go, C# .NET y DDD." />
+  <meta name="author" content="Sergio Alderete" />
+  <meta property="og:title" content="Sergio Alderete — Backend & AI Systems Engineer" />
+  <meta property="og:description" content="Co-Founder @ Novafuria Lab. Infraestructura y sistemas agénticos para LLMs en producción." />
+  <meta property="og:type" content="website" />
+  <title>Sergio Alderete — Backend & AI Systems Engineer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background decor -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav-logo" aria-label="Inicio">
+      <span class="nav-logo-mark">SA</span>
+      <span class="nav-logo-text">Sergio Alderete</span>
+    </a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#about">Perfil</a>
+      <a href="#stack">Stack</a>
+      <a href="#experience">Experiencia</a>
+      <a href="#education">Educación</a>
+      <a href="#contact" class="nav-cta">Contacto</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="nav-burger" id="navBurger" aria-label="Menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <div class="hero-badge reveal">
+        <span class="status-dot"></span> Disponible para nuevos desafíos
+      </div>
+      <p class="hero-eyebrow reveal">Backend &amp; AI Systems Engineer · Co-Founder @ Novafuria Lab</p>
+      <h1 class="hero-title reveal">
+        <span class="hero-title-line">Sergio</span>
+        <span class="hero-title-line gradient-text">Alderete</span>
+      </h1>
+      <p class="hero-sub reveal">
+        Construyo la infraestructura y los sistemas agénticos que permiten a los
+        modelos de lenguaje operar en producción — con alta eficiencia,
+        estabilidad y bajos costos. Go, C# .NET y Clean Architecture.
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#contact" class="btn btn-primary">
+          Contáctame
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#experience" class="btn btn-ghost">Ver experiencia</a>
+      </div>
+      <div class="hero-meta reveal">
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Ubicación</span>
+          <span class="hero-meta-value">Buenos Aires, AR</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Idiomas</span>
+          <span class="hero-meta-value">Español · English B2</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Enfoque</span>
+          <span class="hero-meta-value">LLMs en producción</span>
+        </div>
+      </div>
+    </div>
+    <a href="#about" class="scroll-cue" aria-label="Bajar">
+      <span class="mouse"><span class="wheel"></span></span>
+    </a>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="section-head reveal">
+      <span class="kicker">01 / Perfil</span>
+      <h2 class="section-title">Ingeniería donde la IA<br/>se encuentra con la escala</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          Como <strong>Co-Founder</strong> y <strong>Backend &amp; AI Systems Engineer</strong>,
+          me especializo en desarrollar la infraestructura y los sistemas agénticos
+          que permiten a los modelos de lenguaje operar en producción con alta
+          eficiencia, estabilidad y bajos costos.
+        </p>
+        <p>
+          Utilizando lenguajes de tipado estático como <strong>Go</strong> y <strong>C# .NET</strong>,
+          y aplicando <strong>Clean Architecture</strong> y <strong>Domain-Driven Design</strong>,
+          construyo backends robustos y orquestadores multifase.
+        </p>
+        <p>
+          Mi experiencia abarca desde la automatización a nivel de protocolo y el
+          fine-tuning de modelos open-source (Llama, Qwen), hasta la creación de
+          herramientas que cierran la brecha entre el potencial experimental de la
+          IA y las rigurosas demandas de escala industrial.
+        </p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat">
+          <span class="stat-num" data-count="3">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Años construyendo sistemas</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="2">0</span>
+          <span class="stat-label">Co-fundaciones activas</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="5">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Lenguajes &amp; stacks dominados</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="100">0</span><span class="stat-suffix">%</span>
+          <span class="stat-label">Orientado a producción</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section class="section" id="stack">
+    <div class="section-head reveal">
+      <span class="kicker">02 / Competencias</span>
+      <h2 class="section-title">Stack técnico</h2>
+    </div>
+    <div class="stack-grid">
+      <article class="stack-card reveal">
+        <div class="stack-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h3>Lenguajes</h3>
+        <ul class="chips">
+          <li>Go (Golang)</li>
+          <li>C# .NET 8+</li>
+          <li>TypeScript</li>
+          <li>SQL</li>
+          <li>Bash</li>
+        </ul>
+      </article>
+      <article class="stack-card reveal">
+        <div class="stack-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M19.07 4.93l-2.83 2.83M7.76 16.24l-2.83 2.83"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>AI &amp; Agentic Workflows</h3>
+        <ul class="chips">
+          <li>Orquestación de Agentes</li>
+          <li>Modelado de Comportamiento Sintético</li>
+          <li>Fine-Tuning LLMs/SLMs (Qwen, Llama, Gemma)</li>
+          <li>Inferencia estructurada (Go/Python)</li>
+          <li>Prompt Engineering</li>
+        </ul>
+      </article>
+      <article class="stack-card reveal">
+        <div class="stack-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>
+        </div>
+        <h3>Herramientas &amp; Frameworks</h3>
+        <ul class="chips">
+          <li>Playwright</li>
+          <li>Electron</li>
+          <li>SQLite</li>
+          <li>React (Ink para CLIs)</li>
+          <li>Docker</li>
+          <li>Git / GitHub</li>
+          <li>Linux / Ubuntu</li>
+        </ul>
+      </article>
+      <article class="stack-card reveal">
+        <div class="stack-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Ingeniería &amp; Metodologías</h3>
+        <ul class="chips">
+          <li>Clean Architecture</li>
+          <li>Domain-Driven Design (DDD)</li>
+          <li>Inmutable Value Objects</li>
+          <li>Goroutines / Channels</li>
+          <li>Tasks en .NET</li>
+        </ul>
+      </article>
+      <article class="stack-card reveal stack-card-wide">
+        <div class="stack-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        </div>
+        <h3>Idiomas</h3>
+        <div class="lang-bars">
+          <div class="lang-bar">
+            <div class="lang-bar-head"><span>Español</span><span>Nativo</span></div>
+            <div class="bar"><i style="--w:100%"></i></div>
+          </div>
+          <div class="lang-bar">
+            <div class="lang-bar-head"><span>Inglés</span><span>B2 Certificado</span></div>
+            <div class="bar"><i style="--w:78%"></i></div>
+          </div>
+        </div>
+        <p class="stack-note">Traducción técnica y análisis semántico avanzado.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="section" id="experience">
+    <div class="section-head reveal">
+      <span class="kicker">03 / Trayectoria</span>
+      <h2 class="section-title">Experiencia profesional</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-card-top">
+            <h3>Co-Founder &amp; Backend Engineer</h3>
+            <span class="tl-period">Enero 2025 — Presente</span>
+          </div>
+          <span class="tl-org">Novafuria Lab SAS</span>
+          <ul class="tl-list">
+            <li>Cofundé el laboratorio de desarrollo de sistemas de IA, donde diseñé las bases tecnológicas de nuestros microservicios y pipelines de agentes.</li>
+            <li>Diseñé un motor de búsqueda interno (C# .NET) con Clean Architecture y DDD, concurrencia paralela para consultas deduplicadas y enriquecimiento asíncrono.</li>
+            <li>Creé un CLI en TypeScript/React/Ink para orquestar y automatizar consultas multiagente de forma programática.</li>
+            <li>Implementé frameworks de prompting avanzado para agentes codificadores en flujos de trabajo.</li>
+            <li>Desarrollé un traductor multilingüe en Python con 5 fases de validación semántica — luego migrado a Go para optimizar estabilidad y velocidad.</li>
+            <li>Entrené SLMs open-source (Qwen, Llama, Gemma) adaptados a tareas específicas de texto.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-card-top">
+            <h3>Software Engineer (Freelance / Contractor)</h3>
+            <span class="tl-period">Enero 2023 — Diciembre 2024</span>
+          </div>
+          <span class="tl-org">Desarrollo Independiente</span>
+          <p class="tl-desc">Diseñé, desarrollé y entregué soluciones B2B personalizadas y herramientas de automatización.</p>
+          <ul class="tl-list">
+            <li><strong>Gestor de Facturación y Caja:</strong> sistema de control de stock para supermercado (TypeScript, Electron, SQLite).</li>
+            <li><strong>Gestor de Contraseñas e Identidades:</strong> herramienta de seguridad en formato caja negra para entornos empresariales (TypeScript, Electron).</li>
+            <li><strong>Colaboración en App Móvil:</strong> backend para una app de control de horas de personal en una empresa de seguridad.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="section" id="education">
+    <div class="section-head reveal">
+      <span class="kicker">04 / Formación</span>
+      <h2 class="section-title">Educación &amp; certificaciones</h2>
+    </div>
+    <div class="edu-grid">
+      <article class="edu-card reveal">
+        <span class="edu-year">2022</span>
+        <h3>Diseño UX/UI</h3>
+        <span class="edu-org">Coderhouse</span>
+        <span class="edu-tag">Finalizado</span>
+      </article>
+      <article class="edu-card reveal">
+        <span class="edu-year">2022</span>
+        <h3>Equipos de Alto Rendimiento</h3>
+        <span class="edu-org">Platzi</span>
+        <span class="edu-tag">Habilidades blandas, comunicación, liderazgo</span>
+      </article>
+      <article class="edu-card reveal">
+        <span class="edu-year">2014</span>
+        <h3>Certificación Oficial de Inglés</h3>
+        <span class="edu-org">Instituto Superior Británico</span>
+        <span class="edu-tag">Nivel B1 · B2 — Finalizado</span>
+      </article>
+      <article class="edu-card reveal">
+        <span class="edu-year">2013</span>
+        <h3>Título Secundario</h3>
+        <span class="edu-org">E.E.M. N.º 1 Lisandro de la Torre</span>
+        <span class="edu-tag">Orientación Economía y Administración</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section section-contact" id="contact">
+    <div class="contact-card reveal">
+      <span class="kicker">05 / Contacto</span>
+      <h2 class="section-title">Hablemos de tu próximo sistema.</h2>
+      <p class="contact-sub">
+        Abierto a roles de backend, infraestructura de IA y proyectos de sistemas
+        agénticos en producción. Respuesta rápida por cualquier canal.
+      </p>
+      <div class="contact-grid">
+        <a class="contact-item" href="mailto:alderete.sergio.j@gmail.com">
+          <span class="contact-ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </span>
+          <span class="contact-meta">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">alderete.sergio.j@gmail.com</span>
+          </span>
+        </a>
+        <a class="contact-item" href="tel:+5491122509178">
+          <span class="contact-ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <span class="contact-meta">
+            <span class="contact-label">Teléfono</span>
+            <span class="contact-value">+54 9 11 2250-9178</span>
+          </span>
+        </a>
+        <a class="contact-item" href="https://github.com/sergio-alderete" target="_blank" rel="noopener">
+          <span class="contact-ic">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2C6.48 21.8 5.86 20 5.86 20c-.42-1.07-1.03-1.36-1.03-1.36-.84-.57.06-.56.06-.56.93.07 1.42.96 1.42.96.83 1.42 2.17 1.01 2.7.77.08-.6.32-1.01.58-1.24-2-.23-4.1-1-4.1-4.45 0-.98.35-1.78.92-2.41-.09-.23-.4-1.14.09-2.38 0 0 .75-.24 2.46.92a8.5 8.5 0 0 1 4.5 0c1.71-1.16 2.46-.92 2.46-.92.49 1.24.18 2.15.09 2.38.57.63.92 1.43.92 2.41 0 3.46-2.1 4.22-4.1 4.45.32.28.6.83.6 1.67v2.48c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
+          </span>
+          <span class="contact-meta">
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">github.com/sergio-alderete</span>
+          </span>
+        </a>
+        <a class="contact-item" href="https://linkedin.com/in/sergio-alderete" target="_blank" rel="noopener">
+          <span class="contact-ic">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4 0 4.73 2.63 4.73 6.06V21H18.6v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8V21H10z"/></svg>
+          </span>
+          <span class="contact-meta">
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value">linkedin.com/in/sergio-alderete</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Sergio Alderete · Backend &amp; AI Systems Engineer</p>
+    <p class="footer-sub">Diseñado y construido con Go-level rigor y frontend de cariño.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
